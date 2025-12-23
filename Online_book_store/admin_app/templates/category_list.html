@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h2>Category List</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+    {% for cat in cat %}
+        <div style="border:1px solid #ccc; padding:10px; width:200px; border-radius:10px;">
+           
+            <p><b>Category Name:</b> {{ cat.category_name }}</p>
+            <p><b>Description:</b> {{ cat.cat_description }}</p>
+
+             <a href="{% url 'edit_category' cat.id %}" class="btn btn-warning">Edit</a>
+              <a href="{% url 'delete_category' cat.id %}">DELETE</a>
+        </div>
+    {% empty %}
+        <p>No categories found.</p>
+    {% endfor %}    
+</body>
+</html>

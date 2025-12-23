@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7fb;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #333;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .navbar .left {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .navbar a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+        .header p {
+            color: #555;
+        }
+
+        /* CARD CONTAINER */
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        /* CARD */
+        .card {
+            width: 280px;
+            background: white;
+            border: 2px solid #d9e2ec;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .card .number {
+            font-size: 35px;
+            font-weight: bold;
+            color: #008cff;
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border-radius: 6px;
+            border: 1px solid #008cff;
+            background-color: white;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+            color: #008cff;
+        }
+        .btn:hover {
+            background-color: #008cff;
+            color: white;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px 0;
+            border-top: 1px solid #ccc;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="left">📚 Book Admin Dashboard</div>
+        <div class="right">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'book_list' %}">Books</a>
+            <a href="{% url 'category_list' %}">Categories</a>
+            <a href="{% url 'add_book' %}">Add Book</a>
+            <a href="{% url 'add_category' %}">Add Category</a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Welcome to the Admin Dashboard</h1>
+        <p>Manage your books and categories easily</p>
+    </div>
+
+    <!-- CARD SECTION -->
+    <div class="cards">
+
+        <!-- Total Books -->
+        <div class="card">
+            <h3>Total Books</h3>
+            <div class="number">{{ total_books }}</div>
+            <a href="{% url 'book_list' %}">
+                <button class="btn">View Books</button>
+            </a>
+        </div>
+
+        <!-- Total Categories -->
+        <div class="card" style="border-color:#33cc8c;">
+            <h3>Total Categories</h3>
+            <div class="number" style="color:#00b56a;">{{ total_categories }}</div>
+            <a href="{% url 'category_list' %}">
+                <button class="btn">View Categories</button> 
+               
+            </a>
+        </div>
+
+        <!-- Add New Book -->
+        <div class="card">
+            <h3>Add New Book</h3>
+            <p>Quickly add a new book to your store.</p>
+            <a href="{% url 'add_book' %}">
+                <button class="btn">Add Book</button>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2025 Book Management System | Designed by Admin
+    </div>
+
+</body>
+</html>

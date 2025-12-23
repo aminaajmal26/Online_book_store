@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    body{
+      background-image: url(https://blog.kotobee.com/wp-content/uploads/2023/11/creative-composition-world-book-day-1-1.jpg);
+    }
+    .book-card img{
+      height: 220px; object-fit: cover;
+    }
+    .category-item{
+      cursor: pointer;
+    }
+    .category-item :hover{
+      text-decoration: underline; color: rgb(46, 46, 193);
+    }
+    .category-list {
+      background-color:whitesmoke ; padding: 25px; border-radius: 10px;box-shadow: inset;
+    }
+    .book-card{
+      /* transition: transform 0.2s ease; padding-bottom: 20px; */
+    width: 350px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px; 
+    text-align: center;  
+}
+.book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;  /* Space between two cards */
+}
+    
+    .book-card:hover{
+      transform: scale(1.02);
+    }
+  </style>
+  </head>
+<body>
+  <header class="bg-dark text-white py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h3 class="m-0">My Online Bookstore</h3>
+      <nav>
+        <a href="#" class="text-white text-decoration-none me-3">Home</a>
+        <a href="#" class="text-white text-decoration-none me-3">Contact</a>
+      </nav>
+     </div>
+  </header>
+
+
+  <!-- Main content -->
+   <main class="container py-5">
+    <div class="row g-4">
+      <!-- category sidebar -->
+       <aside class="col-md-3">
+      <div class="category-list">
+        <h5 class="mb-3">📚Categories</h5>
+        <ul class="list-unstyled">
+          {% for c in cat %}
+           <li class="mb-2 category-item">{{ c.category_name }}</li>
+          {% empty %}
+           <li>No categories available.</li>
+           {% endfor %}
+        </ul>
+      </div>
+    </aside>
+
+    <!-- books grid -->
+     <section class="col-md-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>All Books</h4>
+        <form method="get" class="d-flex">
+          <input type="text" name="q" class="form-control me-2"placeholder="search by author/title">
+          <button class="btn btn-outline-primary">Search</button>
+        </form>
+      </div>
+
+
+      <div class="row g-4">
+        {% for b in books %}
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100 book-card shadow-sm">
+            <div class="card-title d-flex flex-column">
+              <h6 class="card-title mb-1">{{ b.title }}</h6>
+              <p class="text-muted mb-2">By {{ b.author }}</p>
+              <p class="text-primary fw-bold mt-auto">{{ b.price|default:'₹0' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+         {% empty %}
+         <p>No Books available</p>
+     {% endfor %}
+    </div>
+      </section>
+  
+    </div>
+   </main>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> 
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-image: url('https://wallpaperaccess.com/full/922690.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+        }
+
+        .header {
+            background-color: #c58d1d;
+            padding: 20px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .login-box {
+            margin-top: 80px;
+        }
+
+        button {
+            width: 180px;
+            padding: 12px;
+            margin: 10px;
+            font-size: 16px;
+            background-color: #a06523;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #b49325;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Welcome to the Book Store</div>
+
+    <div class="login-box">
+        <a href="{% url 'dashboard' %}">
+            <button>Continue as Admin</button>
+        </a><br>
+
+        <a href="{% url 'userindex' %}">
+            <button>Continue as User</button>
+        </a>
+    </div>
+
+</body>
+</html>
